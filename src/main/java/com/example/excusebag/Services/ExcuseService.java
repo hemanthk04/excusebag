@@ -26,4 +26,8 @@ public class ExcuseService {
         int index = random.nextInt(excuseslist.size());
         return excuseslist.get(index);
     }
+    public Excuse addExcuse(Excuse excuse){
+        ExcuseData.Excuses.add(excuse);
+        return excuse;
+    }
 }
