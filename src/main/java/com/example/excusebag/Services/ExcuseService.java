@@ -2,6 +2,7 @@ package com.example.excusebag.Services;
 
 import com.example.excusebag.Data.ExcuseData;
 import com.example.excusebag.Model.Excuse;
+import com.example.excusebag.repository.ExcuseRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,24 +11,28 @@ import java.util.stream.Collectors;
 
 @Service
 public class ExcuseService {
+    private final ExcuseRepo repo;
     private final Random random = new Random();
+
+    public ExcuseService(ExcuseRepo repo){
+        this.repo = repo;
+    }
+
     public Excuse getRandomExcuse(String category){
         List<Excuse> excuseslist;
         if(category ==null || category.isBlank()){
-            excuseslist = ExcuseData.Excuses;
+            excuseslist = repo.findAll();
         } else{
-            excuseslist = ExcuseData.Excuses.stream().filter(excuse -> excuse.getCategory().equalsIgnoreCase(category)).collect(Collectors.toList());
+            excuseslist = repo.findByCategoryIgnoreCase(category);
         }
 
         if(excuseslist.isEmpty()){
             return null;
         }
 
-        int index = random.nextInt(excuseslist.size());
-        return excuseslist.get(index);
+        return excuseslist.get(random.nextInt(excuseslist.size()));
     }
     public Excuse addExcuse(Excuse excuse){
-        ExcuseData.Excuses.add(excuse);
-        return excuse;
+        return repo.save(excuse);
     }
 }

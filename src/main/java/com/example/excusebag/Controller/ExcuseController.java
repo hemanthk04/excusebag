@@ -30,9 +30,6 @@ public class ExcuseController {
     @PostMapping("/addexcuse")
     public ResponseEntity<?> addExcuse(@RequestBody Excuse excuse){
         Excuse saved = service.addExcuse(excuse);
-        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                "message", "Excuse added ! Keep Rocking buddy !",
-                "excuse", saved
-        ));
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 }
